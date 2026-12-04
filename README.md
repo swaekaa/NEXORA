@@ -45,8 +45,8 @@ graph TD
     end
 
     subgraph Agents [AI Agents Layer]
-        BA[Buyer Agent <br>LangGraph / GPT-4o]
-        MA[Merchant Agent <br>LangGraph / GPT-4o]
+        BA[Buyer Agent <br>LangGraph / GPT-4.1-mini]
+        MA[Merchant Agent <br>LangGraph / GPT-4.1-mini]
     end
 
     subgraph Backend [FastAPI Backend Core]
@@ -159,7 +159,7 @@ This is the heart of NEXORA. Our deterministic engine features a fully-fledged d
 
 ## 🛠️ Agent Tools (LangGraph Function Calling)
 
-Rather than just chatting, our AI agents interact with the strict, deterministic backend using highly-typed tool calls (powered by LangGraph and OpenAI/Anthropic structured outputs). These tools enforce the boundaries of the negotiation.
+Rather than just chatting, our AI agents interact with the strict, deterministic backend using highly-typed tool calls (powered by LangGraph and GPT-4.1-mini structured outputs, served through Azure). These tools enforce the boundaries of the negotiation.
 
 ### 🛒 Buyer Agent Tools
 * **`validate_proposal`**: A "dry-run" tool that allows the Buyer LLM to check if an offer it wants to make actually fits within the strict constraints (Max Budget, Quantity) provided by the human buyer. If it fails, the deterministic engine throws an error *back to the LLM* so it can try again, preventing invalid offers from ever reaching the Merchant.
@@ -196,7 +196,7 @@ As we move into an agentic future, AI systems will inevitably start negotiating 
 | **Config** | Pydantic Settings |
 | **Database** | PostgreSQL 15 · SQLAlchemy 2 (async) · Alembic |
 | **Payments** | Razorpay Test Mode (Orders API + Webhooks) |
-| **AI Agents** | LangGraph · OpenAI/Anthropic Structured Output |
+| **AI Agents** | LangGraph · GPT-4.1-mini (Azure) Structured Output |
 | **Frontend** | React · TypeScript · Vite · TailwindCSS · PixiJS |
 | **Dev Tooling** | Docker · Docker Compose · pytest |
 
@@ -263,7 +263,7 @@ pip install -r requirements-dev.txt
 # Configure your environment
 cp ../.env.example ../.env
 # Be sure to update DATABASE_URL to use localhost:5432
-# And provide your GEMINI_API_KEY for the LangGraph models
+# And provide your AZURE_OPENAI_API_KEY, AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_DEPLOYMENT_NAME for the LangGraph models
 
 # Run migrations and seed the data
 alembic upgrade head
@@ -330,3 +330,4 @@ https://github.com/user-attachments/assets/2c1a0a5d-32cc-49c1-8e40-0ab34b793ef7
 ## License
 
 MIT
+
